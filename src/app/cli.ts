@@ -104,9 +104,9 @@ async function main() {
       console.log(`Cutaways: ${n} mischief clips, ${duration} s at ${resolution}, about ${money(estimateCutaways(n, duration, resolution))} before cached ones.`);
       if (values["dry-run"]) return;
       const results = await makeCutaways(ep, { moments: momentList(), duration, resolution, retryFailed: values["retry-failed"] });
-      const failed = results.filter((r) => r.state === "failed");
-      if (failed.length) {
-        console.log(`${failed.length} of ${results.length} cutaways failed (see above). Finished ones are kept; run npm run cutaways -- ${ep.name} again to finish the rest.`);
+      const unfinished = results.filter((r) => r.state !== "completed");
+      if (unfinished.length) {
+        console.log(`${unfinished.length} of ${results.length} cutaways not made (see above). Finished ones are kept; run npm run cutaways -- ${ep.name} again to finish the rest.`);
         process.exitCode = 1;
         return;
       }
