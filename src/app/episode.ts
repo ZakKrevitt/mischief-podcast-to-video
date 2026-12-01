@@ -55,8 +55,12 @@ export async function newEpisode(audio: string, opts: { name?: string; log?: (l:
   assertName(name);
   const dir = projectDir(name);
   await mkdir(dir, { recursive: true });
-  const copy = join(dir, `episode${extname(audio).toLowerCase() || ".mp3"}`);
-  if (!existsSync(copy)) await copyFile(audio, copy);
+  const existing = (await readdir(dir)).find((x) => /^episode\.(mp3|wav|m4a|aac|flac|ogg|opus|webm)$/i.test(x));
+  if (existing) {
+    // Never mix two recordings in one folder: its transcript, moments and clips belong to the first.
+    if ((await fileSha(join(dir, existing))) !== (await fileSha(audio)))
+      throw new Error(`An episode called ${name} already exists with different audio. Pick a new --name, or delete ${dir} to start over.`);
+  } else await copyFile(audio, join(dir, `episode${extname(audio).toLowerCase() || ".mp3"}`));
   if (!existsSync(join(dir, "state.json"))) await writeAtomic(join(dir, "state.json"), JSON.stringify({ variants: {} }, null, 2));
   return openEpisode(name, opts.log);
 }
