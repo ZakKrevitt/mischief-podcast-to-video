@@ -1,0 +1,47 @@
+{
+  "title": "How a honeybee finds her way home",
+  "moments": [
+    {
+      "start": 0,
+      "end": 11,
+      "summary": "The question: how does a honeybee find its way home?",
+      "image": "A single honeybee flying low over a patchwork of identical green and yellow fields toward a distant white hive box, seen from high above.",
+      "motion": "Slow drift forward over the fields; the bee's wings blur and the field rows slide past below."
+    },
+    {
+      "start": 11,
+      "end": 22,
+      "summary": "The sun as a compass: the bee keeps the angle between the sun and her path.",
+      "image": "A bee in flight with a large flat sun in the corner of the sky and a dotted line showing the angle between the sun's rays and the bee's path.",
+      "motion": "The camera holds; the sun's rays pulse gently and the bee moves along the dotted line."
+    },
+    {
+      "start": 22,
+      "end": 34,
+      "summary": "She corrects for the sun moving across the sky with an internal clock.",
+      "image": "A wide sky with the sun shown at three positions along a curved arc from morning to evening, a bee flying beneath the arc.",
+      "motion": "Slow pan along the sun's arc from left to right as the bee flies steadily forward."
+    },
+    {
+      "start": 34,
+      "end": 45,
+      "summary": "Polarized light lets her navigate under thin cloud.",
+      "image": "A bee flying under a layer of thin clouds, with a pattern of concentric bands of light radiating across the sky behind the clouds.",
+      "motion": "The cloud layer drifts slowly across the frame while the light bands shimmer behind it."
+    },
+    {
+      "start": 45,
+      "end": 56,
+      "summary": "Near home she switches to landmarks: a tree, a fence post, the hive entrance.",
+      "image": "A low view of a meadow edge with a lone tree, a wooden fence post and a small white hive box, a bee approaching the hive entrance.",
+      "motion": "Gentle push in toward the hive entrance as the bee flies past the fence post."
+    },
+    {
+      "start": 56,
+      "end": 80,
+      "summary": "The waggle dance passes the map to the rest of the hive.",
+      "image": "Inside a dark honeycomb, one bee tracing a figure-of-eight path with a straight waggle run through the middle while other bees gather round.",
+      "motion": "The camera holds; the dancing bee waggles along the straight run and the others lean in."
+    }
+  ]
+}
