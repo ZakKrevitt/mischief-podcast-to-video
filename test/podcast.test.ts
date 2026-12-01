@@ -52,6 +52,11 @@ test("mergeTranscripts offsets timestamps; a chunk without them becomes one segm
   assert.equal(m.text, "a b c");
 });
 
+test("transcriptLines keeps a words-only chunk next to segment chunks", () => {
+  const lines = transcriptLines({ text: "", duration: 120, segments: [{ start: 60, end: 120, text: "second minute" }], words: [{ word: "first", start: 1, end: 1.4 }, { word: "minute", start: 1.5, end: 2 }] });
+  assert.deepEqual(lines.map((l) => l.replace(/^\[[^\]]*\] /, "")), ["first minute", "second minute"]);
+});
+
 test("validateMoments clamps, sorts, trims overlaps and names problems", () => {
   const v = validateMoments({ moments: [
     { start: 50, end: 300, image: "x", motion: "y" },

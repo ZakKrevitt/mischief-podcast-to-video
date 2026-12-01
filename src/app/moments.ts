@@ -51,14 +51,17 @@ export function mergeTranscripts(parts: { chunk: Chunk; transcript: Transcript }
   return { text: text.join(" "), segments, words, duration };
 }
 
-/** Segments for the chat model: from the transcript's segments, or 20 s windows of words. */
+/**
+ * Lines for the chat model: the transcript's segments, plus 20 s windows of any words
+ * no segment covers (a chunk that came back with words only), in time order.
+ */
 export function transcriptLines(t: Transcript): string[] {
   const stamp = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  let segs = t.segments;
-  if (segs.length === 0 && t.words.length > 0) {
-    segs = [];
+  const loose = t.words.filter((w) => !t.segments.some((s) => w.start < s.end && w.end > s.start));
+  let segs = [...t.segments];
+  if (loose.length > 0) {
     let cur: Word[] = [];
-    for (const w of t.words) {
+    for (const w of loose) {
       if (cur.length && w.start - cur[0]!.start > 20) {
         segs.push({ start: cur[0]!.start, end: cur.at(-1)!.end, text: cur.map((x) => x.word).join(" ") });
         cur = [];
@@ -66,6 +69,7 @@ export function transcriptLines(t: Transcript): string[] {
       cur.push(w);
     }
     if (cur.length) segs.push({ start: cur[0]!.start, end: cur.at(-1)!.end, text: cur.map((x) => x.word).join(" ") });
+    segs.sort((a, b) => a.start - b.start);
   }
   return segs.map((s) => `[${stamp(s.start)} = ${s.start.toFixed(1)}s to ${s.end.toFixed(1)}s] ${s.text}`);
 }
