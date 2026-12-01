@@ -64,9 +64,13 @@ Every default can be changed in `.env` (see `src/app/config.ts`) without touchin
 
 ### Speech (untested by us)
 
+Confirmed 2026-12-01: hexgrad/kokoro-82m with voices af_heart and bm_george returned MP3 (10 lines, 1,069 characters, 73.6 s of audio). No cost came back for any of the 10 calls (cost null); the per-character estimate was $0.0011.
+
 From OpenRouter's text-to-speech guide: `POST /api/v1/audio/speech` with `{model, input, voice, response_format}` is OpenAI compatible and returns raw audio bytes, not JSON. `response_format` is `mp3`, `pcm` or `wav` and defaults to `pcm`; `wav` works only on Gemini TTS, and Gemini and HeyGen refuse `mp3`. The response has no cost in it, only an `X-Generation-Id` header: the client reads `total_cost` from `GET /api/v1/generation?id=...` (free) and falls back to the per-character estimate. Voice ids are per model: `GET /api/v1/audio/speech/models/<author>/<slug>`. `elevenlabs/eleven-v4-turbo` lists `george`, `sarah`, `adam` and 18 more, mp3 or pcm. Cheaper listed options: `hexgrad/kokoro-82m` (about $0.000001 per character, voices like `af_heart`, `bm_george`), `deepgram/aura-2`. The client sniffs the bytes, so a provider that sends PCM when asked for MP3 still works (wrapped as 24 kHz mono WAV).
 
 ### Transcription (untested by us)
+
+Confirmed 2026-12-01: openai/whisper-large-v3 on the 73.6 s sample returned 22 segments and 201 words, every word with start and end times, for $0.00055 (usage.cost reported) in 2.8 s.
 
 From OpenRouter's speech-to-text guide: `POST /api/v1/audio/transcriptions` with a JSON body `{model, input_audio: {data: <base64, no data: prefix>, format: "mp3"}, response_format: "verbose_json", timestamp_granularities: ["segment","word"]}`. The response has `text`, `segments` (start, end, text), `words` (word, start, end) and `usage.cost`. Which fields come back varies by provider; models that cannot do `verbose_json` return a free 400 (`openai/gpt-4o-transcribe` is one). Uploads are capped at 25 MB on most providers, and providers time out after 60 s of processing per request, so long audio is split into chunks with ffmpeg and the timestamps are offset by each chunk's start. When a model returns no timestamps, the kit times things from the audio file lengths instead.
 

@@ -4,7 +4,11 @@ An audio episode in, a 16:9 video out. A transcription model finds what was said
 
 The cutaways illustrate ideas, never the people talking. The default look is a two-colour risograph editorial illustration; change it per episode with `--style`.
 
-The sample is a made-up 80 second episode about how honeybees find their way home (`samples/episode.txt`, voiced by `npm run make-sample`). Real output from it goes in `media/` after the first paid run.
+The sample is a made-up 80 second episode about how honeybees find their way home (`samples/episode.txt`, voiced by `npm run make-sample`). 
+
+![Moment 1 cutaway](media/sample-moment1.gif)
+
+Real run: the sample voiced for about $0.001 (the speech API reported no cost; per-character estimate), moment 1's still for $0.138 in 15.6 s, and a 3 s 480p cutaway for $0.015 in 13.9 s.
 
 ## Copy for AI
 
