@@ -1,0 +1,31 @@
+{
+  "name": "mischief-podcast-to-video",
+  "version": "0.1.0",
+  "description": "An audio episode to a 16:9 video: transcription with timestamps, key moments picked by a chat model, an illustrated mischief cutaway per moment, a voiced intro and captions",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "transcribe": "tsx src/app/cli.ts transcribe",
+    "moments": "tsx src/app/cli.ts moments",
+    "stills": "tsx src/app/cli.ts stills",
+    "cutaways": "tsx src/app/cli.ts cutaways",
+    "intro": "tsx src/app/cli.ts intro",
+    "assemble": "tsx src/app/cli.ts assemble",
+    "status": "tsx src/app/cli.ts status",
+    "projects": "tsx src/app/cli.ts projects",
+    "models": "tsx scripts/models.ts",
+    "make-sample": "tsx scripts/make-sample.ts",
+    "test-run": "tsx scripts/test-run.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check-keys": "bash scripts/check-keys.sh",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

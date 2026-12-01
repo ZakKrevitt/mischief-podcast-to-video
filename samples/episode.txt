@@ -1,0 +1,12 @@
+# A short made-up episode for the sample. Two hosts; each line is "voice id: text".
+# scripts/make-sample.ts voices it with a speech model and writes samples/episode.mp3.
+af_heart: Welcome back to Small Wonders. Today, a question my niece asked me: how does a honeybee find its way home?
+bm_george: Which sounds simple, until you remember she might be three kilometres out, over fields that all look the same.
+af_heart: So the first trick is the sun. A bee keeps track of the angle between the sun and where she's flying, like a compass.
+bm_george: And the sun moves across the sky, so she corrects for that as the day goes on. She has a kind of internal clock.
+af_heart: On cloudy days she still manages, because she can see polarized light, the pattern the sky makes even behind thin cloud.
+bm_george: Then near home she switches to landmarks. A tree, a fence post, the shape of the hive entrance itself.
+af_heart: And here's my favourite part. When she gets back, she dances. A little figure of eight on the comb, with a waggle in the middle.
+bm_george: The angle of the waggle tells the others the direction, and how long she waggles tells them how far.
+af_heart: So a hive is basically passing around a map, written in movement, in the dark.
+bm_george: Which, honestly, is better than my sense of direction. That's the episode. Thanks for listening.
