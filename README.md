@@ -96,7 +96,8 @@ Every paid command prints its estimate first; add `--dry-run` to stop there. The
 ## What to expect
 
 - A cutaway is 5 s. It plays forward and back for up to 15 s at its moment, then the title card takes over, so a long moment does not sit on one loop.
-- The transcription and speech models are listed by OpenRouter but untested by the kit authors (see AGENTS.md). If one fails, set `MISCHIEF_TRANSCRIBE_MODEL`, `MISCHIEF_SPEECH_MODEL` or `MISCHIEF_VOICE` in `.env`.
+- Speech does not report its cost. The speech endpoint returns raw audio with no cost in it, and in our runs the generation lookup returned none either, so voice lines are logged at the per-character estimate (marked "(estimate)"). Check https://openrouter.ai/activity for the real figure.
+- Transcription with openai/whisper-large-v3 and speech with hexgrad/kokoro-82m were confirmed by a real run (see AGENTS.md); the default intro voice, elevenlabs/eleven-v4-turbo, is listed but untested. If a model fails, set `MISCHIEF_TRANSCRIBE_MODEL`, `MISCHIEF_SPEECH_MODEL` or `MISCHIEF_VOICE` in `.env`.
 - If a transcription model returns no timestamps, the kit transcribes in 60 s pieces and captions are placed to within a minute.
 - Use only episodes you own or have rights to, and do not generate images of the real hosts or guests.
 
