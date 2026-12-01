@@ -159,3 +159,24 @@ test("CLI: .env is loaded before the config is read", async () => {
   assert.equal(res.status, 0, res.stderr);
   assert.match(res.stdout, /\(sarah\)/);
 });
+
+test("an episode name already used for other audio is refused, the same audio reopens it", async () => {
+  const other = join(runs, "other-episode.mp3");
+  spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100", "-t", "5", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k", other]);
+  const first = await ep.newEpisode(audio, { name: "reuse", log: quiet });
+  assert.equal((await ep.newEpisode(audio, { name: "reuse", log: quiet })).audio, first.audio);
+  await assert.rejects(ep.newEpisode(other, { name: "reuse", log: quiet }), /already exists with different audio\. Pick a new --name/);
+});
+
+test("CLI: a failed clip makes the command exit 1, with no next step", async () => {
+  const { spawn } = await import("node:child_process");
+  fake.failNext("/api/v1/videos", 401);
+  const child = spawn(process.execPath, ["--import", "tsx", "src/app/cli.ts", "cutaways", "e2e", "--moment", "1", "--duration", "3"], { env: process.env });
+  let out = "";
+  child.stdout.on("data", (d) => (out += d));
+  child.stderr.on("data", (d) => (out += d));
+  const code = await new Promise<number | null>((r) => child.on("close", r));
+  assert.equal(code, 1, out);
+  assert.match(out, /1 of 1 cutaways failed \(see above\)/);
+  assert.doesNotMatch(out, /Next:/);
+});
