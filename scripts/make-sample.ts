@@ -9,7 +9,7 @@
  * Cached: a second run is free.
  */
 
-import { existsSync } from "node:fs";
+import "../src/app/env.ts";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { speech } from "../src/lib/openrouter.ts";
@@ -18,7 +18,6 @@ import { concatAudio, ffmpeg, probeDuration, requireFfmpeg, toWav, withTempDir }
 import { estimateUsd } from "../src/lib/prices.ts";
 import { RUNS_DIR } from "../src/lib/project.ts";
 
-if (existsSync(".env")) process.loadEnvFile(".env");
 requireFfmpeg();
 const model = process.env.MISCHIEF_SAMPLE_SPEECH_MODEL ?? "hexgrad/kokoro-82m";
 const lines = (await readFile("samples/episode.txt", "utf8"))

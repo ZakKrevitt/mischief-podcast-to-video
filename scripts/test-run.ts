@@ -10,6 +10,7 @@
  * Writes media/sample-moment<N>.jpg, .mp4 and .gif and appends the costs to media/runs.jsonl.
  */
 
+import "../src/app/env.ts";
 import { existsSync } from "node:fs";
 import { appendFile, copyFile, mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -17,7 +18,6 @@ import { ledgerTotals, money, seconds } from "../src/lib/store.ts";
 import { ffmpeg, makeGif, requireFfmpeg } from "../src/lib/ffmpeg.ts";
 import { importMoments, makeCutaways, makeStills, newEpisode } from "../src/app/episode.ts";
 
-if (existsSync(".env")) process.loadEnvFile(".env");
 const { values } = parseArgs({ options: { moment: { type: "string", default: "1" }, name: { type: "string", default: "sample" } } });
 const n = Number(values.moment);
 const started = Date.now();

@@ -61,7 +61,7 @@ npm test                      # offline, no key used, about 15 s
 The smallest real run, one still and one 3 s cutaway for the sample's first moment, about $0.155:
 
 ```bash
-npm run make-sample           # voices samples/episode.txt into samples/episode.mp3, about $0.001
+npm run make-sample           # optional: samples/episode.mp3 is committed; this re-voices samples/episode.txt, about $0.001
 npm run test-run              # writes media/sample-moment1.jpg, .mp4 and .gif
 ```
 
